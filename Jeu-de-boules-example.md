@@ -7,7 +7,7 @@ The Jeu de boules is found in the `jeudeboules_example.unity` scene. The example
 The main script of the game is `BallGame.cs`. This class sets up the game and handles all input.
 
 ## Load and save
-The actual saving is handled by the `BaseGame` class, which our `BallGame.cs` extends. Our main script just needs to implement two methods to enable us to save (serialize) and load (deserialize) our game data.
+The actual call to the back-end is handled by the `BaseGame` class, which our `BallGame.cs` extends. Our main script just needs to implement two methods to enable us to save (serialize) and load (deserialize) our game data. The `BaseGame` class will use these two methods to get and give us our game data.
 ### Saving
 When saving the state of the game we need to save three things:
 * The balls and their position
