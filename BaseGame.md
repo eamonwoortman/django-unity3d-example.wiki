@@ -1,0 +1,1 @@
+All examples derive from `BaseGame`. It keeps track of the login and savegame menu and sets up delegates for these menu's. Whenever the Save button is pressed, the `BaseGame` will handle that and make a request to the back-end.
