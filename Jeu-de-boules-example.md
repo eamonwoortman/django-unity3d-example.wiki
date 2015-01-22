@@ -7,6 +7,8 @@ The Jeu de boules is found in the `jeudeboules_example.unity` scene. The example
 The main script of the game is `BallGame.cs`. This class sets up the game and handles all input.
 
 ## Load and save
+The actual saving is handled by the `BaseGame` class, which our `BallGame.cs` extends. Our main script just needs to implement two methods to enable us to save (serialize) and load (deserialize) our game data.
+### Saving
 When saving the state of the game we need to save three things:
 * The balls and their position
 * The current turn of the player
@@ -14,4 +16,12 @@ When saving the state of the game we need to save three things:
 
 For this we created a data model class called `JeuDeBoulesData.cs`. When we save the game, we serialize this object to a JSON string with our JSON library.
 
+Because our `BallGame` derives from `BaseGame` we need to override the `Serialize()` method. This method requires us to return the generic type we used to derive from `BaseGame`, our `JeuDeBouleGameData` in this case.
+
+### Loading
 Loading works the other way around. We receive an instance of `JeuDeBouleData` and then setup our target cube, our balls and the player his turn.
+
+For this we need to implement the `Deserialize(T data)` method. This will return to us an instance of our game data object (in our case `JeuDeBouleData`).
+
+## Highscores
+At the end of a round the game will send your highscore to the server. 
