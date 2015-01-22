@@ -1,4 +1,4 @@
-The Jeu de boules is found in the `jeudeboules_example.unity`. The example uses all three functions of the back-end:
+The Jeu de boules is found in the `jeudeboules_example.unity` scene. The example uses all three functions of the back-end:
 
 * Login
 * Load and save the current state of the game
