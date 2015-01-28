@@ -2,4 +2,4 @@ When using a back-end in a live enviroment, SSL encryption is recommended. We ad
 
 The Django project is in DEBUG mode by default, and the SSL encryption is turned thereby off. When turning off DEBUG mode, the SSL encryption is enabled. When not setup properly, you will not be able to access your back-end. Please refer to the readme of the [django-sslserver module](https://github.com/teddziuba/django-sslserver) on how to setup the SSL encryption.
 
-If you do not wish to have SSL encryption, you can delete the django-sslserver module. Be sure to delete the `ssl-server` entry from the `INSTALLED_APPS` part of the `settings.py` in the Django project. This however is not recommended.
+If you do not wish to have SSL encryption, or wish to use another module, you can delete the django-sslserver module. Be sure to delete the `ssl-server` entry from the `INSTALLED_APPS` part of the `settings.py` in the Django project. This however is not recommended.
