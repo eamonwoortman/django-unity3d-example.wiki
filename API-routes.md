@@ -1,5 +1,3 @@
-### List of API routes ###
-
 * /api/score
  * description: creates a new score object or lists all scores
  * methods: GET, POST 
