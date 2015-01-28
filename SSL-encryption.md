@@ -1,4 +1,4 @@
-When using a back-end in product, SSL encryption is recommended. We use the [django-sslserver](https://github.com/teddziuba/django-sslserver) module, so we can easily setup our SSL connection. For more information on how the setup this module, see the [readme](https://github.com/teddziuba/django-sslserver).
+When using a back-end in a live enviroment, SSL encryption is recommended. We added the [django-sslserver](https://github.com/teddziuba/django-sslserver) module, so we can easily setup our SSL connection. For more information on how the setup this module, see the [readme](https://github.com/teddziuba/django-sslserver).
 
 Because our Django project is in DEBUG mode by default, the SSL encryption is turned off. When turning off DEBUG mode, the SSL encryption is enabled.
 
