@@ -24,3 +24,6 @@ You are now done.
 
 ***Django on Linux/Mac***
 The project is currently set up using Microsoft Visual Studio and Python Tools for VS. If you are using either Linux or Mac, you should be able to run this django project considered you've got the dependencies(django, restframework). 
+
+
+Finished installing? Head over to [Getting Ready](https://github.com/eamonwoortman/django-unity3d-example/wiki/Getting-started).
