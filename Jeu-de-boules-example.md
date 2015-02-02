@@ -24,4 +24,4 @@ Loading works the other way around. We receive an instance of `JeuDeBouleData` a
 For this we need to implement the `Deserialize(T data)` method. This will return to us an instance of our game data object (in our case `JeuDeBouleData`).
 
 ## Highscores
-At the end of a round the game will send your highscore to the server. This part isn't handles by our base class `BaseGame`. We make this call by ourselves. We do this by calling `ExampleBackend.PostScore(int score)`. This will make the POST request to our back-end. We can setup a delegate on the `ExampleBackend` to get a notification for the request was succesful or not. 
+At the end of a round the game will send your highscore to the server. This part isn't handled by our base class `BaseGame`. We make this call by ourselves. We do this by calling `ExampleBackend.PostScore(int score)`. This will make the POST request to our back-end. We can setup a delegate on the `ExampleBackend` to get a notification for the request was succesful or not. 
