@@ -70,4 +70,6 @@ Now if you log in again at the admin panel you will see that only the scores of 
 **Simplifying the APIView**
 
 We have established that our GetUserScores apiview can now list all the scores of the authenticated user. 
-In the django-rest-framework alot of functionalities are already built and ready to use. Let's
+In the django-rest-framework alot of functionalities are already built and ready to use. Let's get rid of the custom query and find a more generic solution. 
+
+Replace the GetUserScores class with the following code:
