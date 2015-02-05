@@ -4,6 +4,7 @@ There will probably come a point in time where you want to extend the backend, t
 In this example we will be creating a method to get all the scores from the user which is logged in.
 
 **Extending the API**
+
 First of, you may want to start with creating a new API method. You can do this by using an existing APIView or creating a new one entirely. For the sake of this example, we will be creating a new APIView so you know where to start. Normally you would tweak the ScoreAPI to return a different queryset.
 
 Let's begin with creating a new APIView. Open **api.py** and add the following class:
@@ -26,7 +27,7 @@ Open **urls.py** and begin by adding  `, GetUserScores` an import for the new ap
     from unitybackendapp.api import ScoreAPI, UserAPI, GetAuthToken, SavegameAPI, GetUserScores
 
 
-Now after this line: 
+Now before this line: 
 
     url(r'^api/score', ScoreAPI.as_view()),
 add:
