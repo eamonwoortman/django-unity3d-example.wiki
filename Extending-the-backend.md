@@ -55,7 +55,7 @@ To fix this we must make sure this method can only be called by authenticated us
 Add the following lines to the top of the GetUserScores class:
 
         authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
-    permission_classes = (permissions.IsAuthenticated,)
+        permission_classes = (permissions.IsAuthenticated,)
     
 This will make sure only authenticated users can access this class by means of the token authentication.
 If you run it again you will see a nice json object with the authentication error.
@@ -64,4 +64,10 @@ If you run it again you will see a nice json object with the authentication erro
         "detail": "Authentication credentials were not provided."
     }
 
-Now if you log in again at the admin panel you will see that only the scores of that particular user is shown.
+Now if you log in again at the admin panel you will see that only the scores of that particular user is shown. Our API method is now done. 
+
+
+**Simplifying the APIView**
+
+We have established that our GetUserScores apiview can now list all the scores of the authenticated user. 
+In the django-rest-framework alot of functionalities are already built and ready to use. Let's
