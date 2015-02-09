@@ -69,7 +69,7 @@ If you run it again you will see a nice json object with the authentication erro
 Now if you log in again at the admin panel you will see that only the scores of that particular user is shown. Our API method is now done. 
 
 
-**Simplifying the APIView**
+**Simplifying the APIView (1/2)**
 
 We have established that our GetUserScores apiview can now list all the scores of the authenticated user. 
 In the django-rest-framework alot of functionalities are already built and ready to use. Let's get rid of the custom query and find a more generic solution. 
@@ -97,3 +97,4 @@ Anyway, let's fix the filter by implementing a filter_queryset method, add this 
 	    def filter_queryset(self, queryset):
 	        return queryset.filter(owner=self.request.user)
     
+For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
