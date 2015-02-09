@@ -5,7 +5,8 @@ In this example we will be creating a method to get all the scores from the user
 ----------
 
 
-**Extending the API**
+Extending the API
+-----------------
 
 First of, you may want to start with creating a new API method. You can do this by using an existing APIView or creating a new one entirely. For the sake of this example, we will be creating a new APIView so you know where to start. Normally you would tweak the ScoreAPI to return a different queryset.
 
@@ -81,7 +82,8 @@ Now if you log in again at the admin panel you will see that only the scores of 
 ----------
 
 
-**Simplifying the APIView (1/2)**
+Simplifying the APIView (1/2)
+-----------------------------
 
 We have established that our GetUserScores apiview can now list all the scores of the authenticated user. 
 In the django-rest-framework alot of functionalities are already built and ready to use. Let's get rid of the custom query and find a more generic solution. 
@@ -112,6 +114,12 @@ Anyway, let's fix the filter by implementing a filter_queryset method:
 Now whenever a request is done, the queryset used by the list method will be queried using an ```owner=self.request.user``` query
 
 
+----------
+
+Resources
+---------
+
 For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
 
 Also, for more information about filtering querysets in general, visit the Django Documentation on [querysets](https://docs.djangoproject.com/en/1.7/ref/models/querysets/).
+
