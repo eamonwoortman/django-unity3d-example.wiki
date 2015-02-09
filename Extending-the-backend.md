@@ -11,10 +11,8 @@ First of, you may want to start with creating a new API method. You can do this 
 
 Let's begin with creating a new APIView. Open **api.py** and add the following class:
 
-
-
-    
-```python class GetUserScores(GenericAPIView):
+```python
+class GetUserScores(GenericAPIView):
     def get(self, request, format=None):
         scores = Score.objects.all()
         serializer = ScoreSerializer(scores, many=True)
@@ -24,11 +22,11 @@ Let's begin with creating a new APIView. Open **api.py** and add the following c
 So, what's going on here?
 When the client does a GET request we get all the score objects, pass them on to a serializer and return the data.
 You can implement any kind of sensable HTTP method, like GET, POST, PUT and DELETE.
+
 To make this new GetUserScores method work, let's add a new route.
 Open **urls.py** and begin by adding  `, GetUserScores` an import for the new apiview;
-
-        
-```
+  
+```python
 from  unitybackendapp.api import ScoreAPI, UserAPI, GetAuthToken, SavegameAPI, GetUserScores
 ```
 
