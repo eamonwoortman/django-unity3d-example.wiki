@@ -1,5 +1,3 @@
-### Extending the backend
-
 There will probably come a point in time where you want to extend the backend, this page describes those steps.
 In this example we will be creating a method to get all the scores from the user which is logged in.
 
