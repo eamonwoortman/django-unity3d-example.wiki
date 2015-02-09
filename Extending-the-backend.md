@@ -1,6 +1,10 @@
 There will probably come a point in time where you want to extend the backend, this page describes those steps.
 In this example we will be creating a method to get all the scores from the user which is logged in.
 
+
+----------
+
+
 **Extending the API**
 
 First of, you may want to start with creating a new API method. You can do this by using an existing APIView or creating a new one entirely. For the sake of this example, we will be creating a new APIView so you know where to start. Normally you would tweak the ScoreAPI to return a different queryset.
@@ -10,12 +14,12 @@ Let's begin with creating a new APIView. Open **api.py** and add the following c
 
 
     
-    class GetUserScores(GenericAPIView):
-	    def get(self, request, format=None):
-	        scores = Score.objects.all()
-	        serializer = ScoreSerializer(scores, many=True)
-	        return Response(serializer.data)
-
+```python class GetUserScores(GenericAPIView):
+    def get(self, request, format=None):
+        scores = Score.objects.all()
+        serializer = ScoreSerializer(scores, many=True)
+        return Response(serializer.data)
+```
 
 So, what's going on here?
 When the client does a GET request we get all the score objects, pass them on to a serializer and return the data.
@@ -24,26 +28,33 @@ To make this new GetUserScores method work, let's add a new route.
 Open **urls.py** and begin by adding  `, GetUserScores` an import for the new apiview;
 
         
-    from unitybackendapp.api import ScoreAPI, UserAPI, GetAuthToken, SavegameAPI, GetUserScores
+```
+from  unitybackendapp.api import ScoreAPI, UserAPI, GetAuthToken, SavegameAPI, GetUserScores
+```
 
 
 Now before this line: 
-
-    url(r'^api/score', ScoreAPI.as_view()),
+```python
+url(r'^api/score', ScoreAPI.as_view()),
+```
 add:
 
-    url(r'^api/scores', GetUserScores.as_view()),
+```python 
+url(r'^api/scores', GetUserScores.as_view()),
+```
 
-Now open your browser and head to http://localhost:8000/api/scores/.
-This should give you a list of all the scores of all users. Suppose we only want to list the scores of the logged in users, we would have to tweak the apiview a bit.
+Now open your browser and head to http://localhost:8000/api/scores/, this should give you a list of all the scores of all users. 
 
+Suppose we only want to list the scores of the logged-in user, we would have to tweak the APIView a bit.
 Let's open up **api.py** again and change this line from GetUserScores view : 
 
-    scores = Score.objects.all()
+```python
+scores = Score.objects.all()
+```
 to:
-
-    scores = Score.objects.all().filter(owner=request.user)
-
+```python 
+scores = Score.objects.all().filter(owner=request.user)
+```
 
 Now logout from the admin panel if you haven't already done so. If we now run this it will result in the following error:
 
@@ -53,18 +64,23 @@ This is because request.user is not set to a proper User object but an Anonymous
 To fix this we must make sure this method can only be called by authenticated users.
 
 Add the following lines to the top of the GetUserScores class:
-
-        authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
-        permission_classes = (permissions.IsAuthenticated,)
-    
+```python
+authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
+permission_classes = (permissions.IsAuthenticated,)
+```
 This will make sure only authenticated users can access this class by means of the token authentication.
 If you run it again you will see a nice json object with the authentication error.
 
-    {
-        "detail": "Authentication credentials were not provided."
-    }
+```python
+{
+     "detail": "Authentication credentials were not provided."
+}
+```
 
 Now if you log in again at the admin panel you will see that only the scores of that particular user is shown. Our API method is now done. 
+
+
+----------
 
 
 **Simplifying the APIView (1/2)**
@@ -73,19 +89,19 @@ We have established that our GetUserScores apiview can now list all the scores o
 In the django-rest-framework alot of functionalities are already built and ready to use. Let's get rid of the custom query and find a more generic solution. 
 
 Replace the GetUserScores class with the following code:
-
+```python
     class GetUserScores(ListAPIView):
 	    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
 	    permission_classes = (permissions.IsAuthenticated,)
-    queryset = Score.objects.all()
-    serializer_class = ScoreSerializer
-   
+	    queryset = Score.objects.all()
+	    serializer_class = ScoreSerializer
+```
 If you run it again you will find out it still works but the results aren't filtered on user.
 Regardless, if we take a look at our new class we see that we don't have to define any HTTP methods(get) or do a custom query on all the objects.
 We only define a queryset and serializer, the ListAPIView uses these to create a list of objects and return them when a user does a GET request.
 
 Anyway, let's fix the filter by implementing a filter_queryset method, add this to the ScoreAPIView;
-
+```python
     class GetUserScores(ListAPIView):
 	    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
 	    permission_classes = (permissions.IsAuthenticated,)
@@ -94,5 +110,5 @@ Anyway, let's fix the filter by implementing a filter_queryset method, add this 
     
 	    def filter_queryset(self, queryset):
 	        return queryset.filter(owner=self.request.user)
-    
+```    
 For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
