@@ -98,7 +98,7 @@ If you run it again you will find out it still works but the results aren't filt
 Regardless, if we take a look at our new class we see that we don't have to define any HTTP methods(get) or do a custom query on all the objects.
 We only define a queryset and serializer, the ListAPIView uses these to create a list of objects and return them when a user does a GET request.
 
-Anyway, let's fix the filter by implementing a filter_queryset method, add this to the ScoreAPIView;
+Anyway, let's fix the filter by implementing a filter_queryset method:
 ```python
     class GetUserScores(ListAPIView):
 	    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
@@ -108,5 +108,7 @@ Anyway, let's fix the filter by implementing a filter_queryset method, add this 
     
 	    def filter_queryset(self, queryset):
 	        return queryset.filter(owner=self.request.user)
-```    
+```
+Now whenever a request is done, the queryset used by the list method will be queried using an ```owner=self.request.user``` query
 For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
+Also, for more information about filtering querysets in general, visit the Django Documentation on [querysets](https://docs.djangoproject.com/en/1.7/ref/models/querysets/).
