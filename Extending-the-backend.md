@@ -19,7 +19,9 @@ Let's begin with creating a new APIView. Open **api.py** and add the following c
 	        return Response(serializer.data)
 
 
-
+So, what's going on here?
+When the client does a GET request we get all the score objects, pass them on to a serializer and return the data.
+You can implement any kind of sensable HTTP method, like GET, POST, PUT and DELETE.
 To make this new GetUserScores method work, let's add a new route.
 Open **urls.py** and begin by adding  `, GetUserScores` an import for the new apiview;
 
@@ -73,3 +75,25 @@ We have established that our GetUserScores apiview can now list all the scores o
 In the django-rest-framework alot of functionalities are already built and ready to use. Let's get rid of the custom query and find a more generic solution. 
 
 Replace the GetUserScores class with the following code:
+
+    class GetUserScores(ListAPIView):
+	    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
+	    permission_classes = (permissions.IsAuthenticated,)
+    queryset = Score.objects.all()
+    serializer_class = ScoreSerializer
+   
+If you run it again you will find out it still works but the results aren't filtered on user.
+Regardless, if we take a look at our new class we see that we don't have to define any HTTP methods(get) or do a custom query on all the objects.
+We only define a queryset and serializer, the ListAPIView uses these to create a list of objects and return them when a user does a GET request.
+
+Anyway, let's fix the filter by implementing a filter_queryset method, add this to the ScoreAPIView;
+
+    class GetUserScores(ListAPIView):
+	    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
+	    permission_classes = (permissions.IsAuthenticated,)
+	    queryset = Score.objects.all()
+	    serializer_class = ScoreSerializer
+    
+	    def filter_queryset(self, queryset):
+	        return queryset.filter(owner=self.request.user)
+    
