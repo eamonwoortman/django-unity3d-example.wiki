@@ -110,5 +110,8 @@ Anyway, let's fix the filter by implementing a filter_queryset method:
 	        return queryset.filter(owner=self.request.user)
 ```
 Now whenever a request is done, the queryset used by the list method will be queried using an ```owner=self.request.user``` query
+
+
 For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
+
 Also, for more information about filtering querysets in general, visit the Django Documentation on [querysets](https://docs.djangoproject.com/en/1.7/ref/models/querysets/).
