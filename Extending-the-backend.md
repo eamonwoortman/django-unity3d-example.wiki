@@ -1,6 +1,10 @@
 There will probably come a point in time where you want to extend the backend, this page describes those steps.
 In this example we will be creating a method to get all the scores from the user which is logged in.
 
+This will require three things;
+* Extending the API in Django
+* Creating Unit tests in Unity
+* Extending the Backendmanager in Unity
 
 ----------
 
@@ -42,7 +46,7 @@ add:
 url(r'^api/scores', GetUserScores.as_view()),
 ```
 
-Now open your browser and head to http://localhost:8000/api/scores/, this should give you a list of all the scores of all users. 
+Now open your browser and head to [http://localhost:8000/api/scores/](http://localhost:8000/api/scores/), this should give you a list of all the scores of all users. 
 
 Suppose we only want to list the scores of the logged-in user, we would have to tweak the APIView a bit.
 Let's open up **api.py** again and change this line from GetUserScores view : 
@@ -67,7 +71,7 @@ Add the following lines to the top of the GetUserScores class:
 authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
 permission_classes = (permissions.IsAuthenticated,)
 ```
-This will make sure only authenticated users can access this class by means of the token authentication.
+This will make sure only authenticated users can access this class by means of the token authentication or session(cookie).
 If you run it again you will see a nice json object with the authentication error.
 
 ```python
@@ -113,11 +117,50 @@ Anyway, let's fix the filter by implementing a filter_queryset method:
 ```
 Now whenever a request is done, the queryset used by the list method will be queried using an ```owner=self.request.user``` query
 
+----------
+
+
+Simplifying the APIView (2/2)
+-----------------------------
+In the beginning we decided to create a new APIView for this new score listing method. However, since we already have a ScoreAPI view, it would be more sensable to tweak that view instead.
+
+To do this, first undo everything we've just done(including the routes and imports).
+Now open up **api.py** and make sure ScoreAPI looks like this;
+
+```python
+
+class ScoreAPI(ListCreateAPIView):
+    authentication_classes = (authentication.TokenAuthentication, authentication.SessionAuthentication,)
+    permission_classes = (permissions.IsAuthenticatedOrReadOnly,)
+    
+    queryset = Score.objects.all()
+    serializer_class = ScoreSerializer
+    
+    def filter_queryset(self, queryset):
+        personal = self.request.QUERY_PARAMS.get('personal', None)
+        if(personal is not None):
+            queryset = queryset.filter(owner=self.request.user)
+        return queryset.order_by('-score')[0:5]
+
+    def perform_create(self, serializer):
+        serializer.save(owner=self.request.user)
+
+```
+If you have paid any attention you will see we've added the following lines to the filter_queryset method:
+```python
+        personal = self.request.QUERY_PARAMS.get('personal', None)
+        if(personal is not None):
+            queryset = queryset.filter(owner=self.request.user)
+        return queryset.order_by('-score')[0:5]
+
+```
+We have now used a query parameter to filter our queryset. If you were to open [http://localhost:8000/api/score](http://localhost:8000/api/score) in the browser, you will see the entire list like it supposed to. However, when you go to [http://localhost:8000/api/score?personal=1](http://localhost:8000/api/score?personal=1), it will show your personal list of scores.
 
 ----------
 
 Resources
 ---------
+
 
 For more information check out the Rest Framework documentation on [filtering](http://www.django-rest-framework.org/api-guide/filtering/).
 
