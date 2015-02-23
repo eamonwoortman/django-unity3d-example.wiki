@@ -3,7 +3,7 @@ Now we have got our new API method, it is time to create a unit test. We do this
 Open up **BackendTester.cs** and add the following code:
 
 ```csharp
-/// <summary>
+    /// <summary>
     /// Test 12
     /// this should pass if the response contains an array of scores, ONLY from the admin user
     /// </summary>
